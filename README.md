@@ -109,4 +109,4 @@ Kullanım miktarı github.com/settings/billing sayfasında görünür.
 | Codespace kendiliğinden durdu | 10 dakikalık bekleme süresi doldu. Codespace github.com/codespaces sayfasından yeniden açılır ve servisler kendiliğinden başlar. |
 | Codespaces kotası doldu | Kota yeni fatura döneminde yenilenir. Bu sürede oturumlar eğitmen ekranından izlenir ve uygulamalar sonra tamamlanır. |
 
-Codespaces şu alan adlarını kullanır: github.com, *.github.com, *.github.dev, *.githubusercontent.com, *.visualstudio.com, *.vscode-webview.net, *.azureedge.net, *.msecnd.net, *.windows.net, *.microsoft.com. SSL incelemesi yapan kurumsal ağlarda *.github.dev ve *.visualstudio.com alan adları için inceleme muafiyeti gerekir.
+Codespaces şu alan adlarını kullanır: github.com, *.github.com, *.github.dev, *.githubusercontent.com, *.visualstudio.com, *.vscode-webview.net, *.azureedge.net, *.msecnd.net, *.windows.net, *.microsoft.com. SSL incelemesi yapan kurumsal ağlarda *.github.dev ve *.visualstudio.com alan adları için inceleme muafiyeti gerekir
