@@ -27,7 +27,7 @@ TOPLU = Asset("lake.silver.toplu_gece")  # silver görevinin güncellediği tabl
 # 1. 10 Şubat gecesinde dosya_indir görevinin karayolu örneği kaç kez çalıştı? İlk deneme neden başarısız oldu ve
 #    Airflow ne yaptı? Görevde yeniden deneme olmasaydı bronze, kalite ve silver hangi durumda kalırdı?
 # Cevap:
-# dosya_indir (karayolu) gorevinin gunlugundeki deneme sayisi kadar calisti; ilk deneme basarisiz oldu, Airflow yeniden deneme (retries) yapti. Yeniden deneme olmasaydi bronze eksik kalir, kalite ve silver (TOPLU) guncel veriyle beslenemezdi.
+# dosya_indir (karayolu) gorevinin gunlugundeki deneme sayisi 2 (ikinci deneme); ilk deneme 504 gateway timeout (zaman asimi) nedeniyle basarisiz oldu, Airflow yeniden deneme (retries) yapti. Yeniden deneme olmasaydi bronze eksik kalir, kalite ve silver (TOPLU) guncel veriyle beslenemezdi.
 # 2. Zincir her gece 03.30'da çalışıyor. schedule "30 1 * * *" olsaydı 6 Şubat gecesinin çalıştırmasında {{ ds }}
 #    hangi tarihi verirdi ve dosya_indir hangi dosyayı isterdi? Neden?
 # Cevap:
