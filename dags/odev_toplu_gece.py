@@ -36,4 +36,4 @@ TOPLU = Asset("lake.silver.toplu_gece")  # silver görevinin güncellediği tabl
 #    Raporu kuran DAG'ın schedule satırını yazın. Raporu neden bir saate bağlamadığınızı bir cümleyle açıklayın.
 # Cevap:
 # schedule=Asset("lake.silver.toplu_gece")
-# Rapor sabit bir saate baglanmaz; lake.silver.toplu_gece tablosunun her guncellendiginde yeniden kurulmasi gerekir.
+# Rapor sabit bir saate baglanmaz; lake.silver.toplu_gece (toplu_gece) tablosu her guncellendiginde tetiklenmesi gerekir.
