@@ -31,9 +31,9 @@ TOPLU = Asset("lake.silver.toplu_gece")  # silver görevinin güncellediği tabl
 # 2. Zincir her gece 03.30'da çalışıyor. schedule "30 1 * * *" olsaydı 6 Şubat gecesinin çalıştırmasında {{ ds }}
 #    hangi tarihi verirdi ve dosya_indir hangi dosyayı isterdi? Neden?
 # Cevap:
-# schedule="30 1 * * *" olsaydi 6 Subat calistirmasinda {{ ds }} 2024-02-06 olurdu ve gece/tarih kaymasi nedeniyle beklenen gece dosyasini degil farkli bir tarihe ait dosyayi isterdi.
+# schedule="30 1 * * *" olsaydi 2024-02-05 calistirmasinda {{ ds }} 2024-02-05 olurdu ve gece/tarih kaymasi nedeniyle beklenen gece dosyasini degil farkli bir tarihe ait dosyayi isterdi.
 # 3. Aylık hat raporu lake.silver.toplu_gece tablosundan kurulacak ve tablo her güncellendiğinde yeniden kurulmalı.
 #    Raporu kuran DAG'ın schedule satırını yazın. Raporu neden bir saate bağlamadığınızı bir cümleyle açıklayın.
 # Cevap:
-# schedule=TOPLU  # Asset("lake.silver.toplu_gece")
-# Rapor sabit bir saate baglanmaz; lake.silver.toplu_gece tablosunun her guncellenmesinde yeniden kurulmasi gerekir.
+# schedule=Asset("lake.silver.toplu_gece")
+# Rapor sabit bir saate baglanmaz; lake.silver.toplu_gece tablosunun her guncellendiginde yeniden kurulmasi gerekir.
