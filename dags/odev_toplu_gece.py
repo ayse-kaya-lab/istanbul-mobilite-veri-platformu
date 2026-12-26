@@ -27,12 +27,13 @@ TOPLU = Asset("lake.silver.toplu_gece")  # silver görevinin güncellediği tabl
 # 1. 10 Şubat gecesinde dosya_indir görevinin karayolu örneği kaç kez çalıştı? İlk deneme neden başarısız oldu ve
 #    Airflow ne yaptı? Görevde yeniden deneme olmasaydı bronze, kalite ve silver hangi durumda kalırdı?
 # Cevap:
-# dosya_indir (karayolu) logdaki deneme sayisi kadar calisti; ilk deneme hatasi gunlukte yazar, Airflow yeniden deneme yapti. Yeniden deneme olmasaydi bronze eksik kalir, kalite ve silver (TOPLU) guncel veriyle beslenemezdi.
+# dosya_indir (karayolu) gorevinin gunlugundeki deneme sayisi kadar calisti; ilk deneme basarisiz oldu, Airflow yeniden deneme (retries) yapti. Yeniden deneme olmasaydi bronze eksik kalir, kalite ve silver (TOPLU) guncel veriyle beslenemezdi.
 # 2. Zincir her gece 03.30'da çalışıyor. schedule "30 1 * * *" olsaydı 6 Şubat gecesinin çalıştırmasında {{ ds }}
 #    hangi tarihi verirdi ve dosya_indir hangi dosyayı isterdi? Neden?
 # Cevap:
-# schedule="30 1 * * *" olsaydi 6 Subat calistirmasinda {{ ds }} 2026-02-06 olurdu ve gece/tarih kaymasi nedeniyle beklenen gece dosyasini degil farkli bir tarihe ait dosyayi isterdi.
+# schedule="30 1 * * *" olsaydi 6 Subat calistirmasinda {{ ds }} 2024-02-06 olurdu ve gece/tarih kaymasi nedeniyle beklenen gece dosyasini degil farkli bir tarihe ait dosyayi isterdi.
 # 3. Aylık hat raporu lake.silver.toplu_gece tablosundan kurulacak ve tablo her güncellendiğinde yeniden kurulmalı.
 #    Raporu kuran DAG'ın schedule satırını yazın. Raporu neden bir saate bağlamadığınızı bir cümleyle açıklayın.
 # Cevap:
-# schedule=TOPLU; rapor sabit bir saate baglanmaz, lake.silver.toplu_gece her guncellendiginde yeniden kurulur.
+# schedule=TOPLU  # Asset("lake.silver.toplu_gece")
+# Rapor sabit bir saate baglanmaz; lake.silver.toplu_gece tablosunun her guncellenmesinde yeniden kurulmasi gerekir.
