@@ -31,7 +31,7 @@ default_args={
             # ① Görev başarısız olunca
             "on_failure_callback": uyari_gonder,
         },
-
+):
   
     def sayfalar():
         """Gecenin sayfa listesi: 676 kayıt, 200'lük sayfalar -> [1, 2, 3, 4]."""
