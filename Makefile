@@ -1,4 +1,3 @@
-DESCRIBE SELECT * FROM read_csv('veri/trafik_2024_01.csv.gz');# İstanbul Mobilite Veri Platformu | lab komutları
 # Her hedef, lab klasöründeki betiklerden birini çalıştırır.
 SHELL := /bin/bash
 LAB_KOK := $(CURDIR)
