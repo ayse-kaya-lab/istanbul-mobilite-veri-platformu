@@ -1,8 +1,8 @@
 {
   "ad": "ayse-kaya-lab",
-  "unvan": "",
-  "linkedin": "",
+  "unvan": "Açıköğretim öğrencisi, yapay zekâ destekli kodlama ve veri mühendisliği",
+  "linkedin": "https://www.linkedin.com/in/ayse-kaya-0245273bb?utm_source=share_via&utm_content=profile&utm_medium=member_android",
   "github": "https://github.com/ayse-kaya-lab/istanbul-mobilite-veri-platformu",
-  "hata": "",
-  "karar": ""
+  "hata": "Makefile başındaki bozuk satırı temizleyip yolculuk_gunluk.sql modelinde number_of_passage kolonuna geçerek panel denetimini ve veri üretimini tamamlamak.",
+  "karar": "Bulgu kaydında şablon yerine veride ayrışan dönemi seçip not alanına URL yerine kaynak adı ve tarih yazmak."
 }
