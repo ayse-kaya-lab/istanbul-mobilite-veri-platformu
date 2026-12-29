@@ -79,3 +79,5 @@ with DAG(
 
     # ① Köprü raporu ve günlük yolculuk hazır olunca panel_verisi, ardından denetim ve yayin
 
+
+    [kopru, yolculuk] >> panel_verisi >> denetim >> yayin
