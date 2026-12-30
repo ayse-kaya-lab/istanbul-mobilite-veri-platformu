@@ -6,7 +6,7 @@
 
 **Canlı panel:** https://ayse-kaya-lab.github.io/istanbul-mobilite-veri-platformu/
 
-Hazırlayan: [ayse-kaya-lab](https://www.linkedin.com/in/ayse-kaya-0245273bb?utm_source=share_via&utm_content=profile&utm_medium=member_android), Açıköğretim öğrencisi, yapay zekâ destekli kodlama ve veri mühendisliği
+Hazırlayan: [Ayşe Kaya](https://www.linkedin.com/in/ayse-kaya-0245273bb?utm_source=share_via&utm_content=profile&utm_medium=member_android), Yapay zeka destekli kodlama ve veri mühendisliği
 
 ## Neler Var
 
