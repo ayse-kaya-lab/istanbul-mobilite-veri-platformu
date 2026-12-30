@@ -1,34 +1,26 @@
 bulgu(async () => {
-  const detay = (await yukle("hat_detay")).Marmaray;
-  const haftaIciSaat = detay.s[0];
-  const cumartesiSaat = detay.s[1];
-  const pazarSaat = detay.s[2];
-
-  const haftaIciToplam = toplam(haftaIciSaat);
-  const cumartesiToplam = toplam(cumartesiSaat);
-  const pazarToplam = toplam(pazarSaat);
-
-  const ogledenSonraSaatler = SAATLER.filter(s => s >= 12 && s <= 17);
-  const cumartesiOneCikan = SAATLER.map(s =>
-    s >= 12 && s <= 17 ? cumartesiSaat[s] : null
-  );
+  const gunler = (await yukle("sehir")).gunler;
+  const detay = (await yukle("hat_detay")).MARMARAY;
+  const gunluk = detay.g;
+  const haftaIciOlagan = toplam(detay.s[0]);
+  const cumartesiOlagan = toplam(detay.s[1]);
+  const hedefIdx = gunler.findIndex(g => g.gun === "2024-02-24");
+  const hedefGun = gunler[hedefIdx];
+  const hedefDeger = gunluk[hedefIdx];
 
   return {
-    baslik: "Marmaray'da cumartesi öğleden sonra yoğunluğu",
+    baslik: "Marmaray'ın üç aydaki en yoğun günü",
     metin: [
-      `Marmaray hattında olağan bir hafta içi günde ${okunur(haftaIciToplam)} yolculuk yapılırken pazar günü ${okunur(pazarToplam)} yolculuk görülüyor. Cumartesi toplamı ise ${okunur(cumartesiToplam)} düzeyinde.`,
-      `Özellikle ${saat(12)} ile ${saat(17)} saatleri arasında cumartesi yoğunluğu hafta içi çizgisinin üzerine çıkabilir. Akşam zirvesi ise olağan bir hafta içi günde ${saatte(18)} öne çıkıyor.`,
+      `Marmaray'da ${tarih(hedefGun.gun)} cumartesi günü ${okunur(hedefDeger)} yolculuk yapıldı. Bu sayı üç ayın en yükseği.`,
+      `Olağan bir cumartesi ${okunur(cumartesiOlagan)}, olağan bir hafta içi günü ${okunur(haftaIciOlagan)} yolculuk görülüyor. Söğütlüçeşme, Florya Akvaryum ve Süreyya Plajı'nda artış öne çıkabilir.`,
     ],
-    cizgi: {
-      etiketler: SAATLER.map(saat),
+    cubuk: {
+      etiketler: gunler.map(g => tarih(g.gun)),
+      veri: gunluk,
       birim: "yolculuk",
-      seriler: [
-        { ad: "Hafta içi", veri: haftaIciSaat, renk: RENK.rayli },
-        { ad: "Pazar", veri: pazarSaat, renk: RENK.gri },
-        { ad: "Cumartesi", veri: cumartesiSaat, renk: RENK.karayolu },
-        { ad: "Cumartesi (12-17)", veri: cumartesiOneCikan, renk: "#c3cbe0" },
-      ],
+      renk: gunluk.map((_, i) => (i === hedefIdx ? RENK.karayolu : "#c3cbe0")),
+      aciklama: [["24 Şubat cumartesi", RENK.karayolu], ["Diğer günler", "#c3cbe0"]],
     },
-    not: `Ocak-Mart 2024, Marmaray olağan gün saat profilleri (${ogledenSonraSaatler.length} saatlik öğleden sonra penceresi vurgulu).`,
+    not: "Ocak-Mart 2024, Marmaray gün gün yolculuk. Artışın Söğütlüçeşme, Florya Akvaryum ve Süreyya Plajı çevresindeki yoğunlukla ilişkili olabileceği tahmindir.",
   };
 });
